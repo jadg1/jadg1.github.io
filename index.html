@@ -110,6 +110,11 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
 </style>
 </head>
 <body>
+<script>
+/* Dark by default; a visitor's own choice from the sun/moon button is remembered */
+(function(){ var t=null; try{ t=localStorage.getItem('theme'); }catch(e){}
+  document.documentElement.setAttribute('data-theme', t==='light' ? 'light' : 'dark'); })();
+</script>
 <canvas id="sand" aria-hidden="true"></canvas>
 
 <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
@@ -153,14 +158,15 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
       <h2>Experience</h2>
       <ul class="jobs">
         <li>
-          <div class="jhead"><span class="r">Cofounder</span><span class="w"><a href="https://healthengroup.com" target="_blank" rel="noopener">Healthen Group</a>, Remote · 2024–present</span></div>
+          <div class="jhead"><span class="r">Cofounder</span><span class="w"><a class="hl" href="https://healthengroup.com" target="_blank" rel="noopener">Healthen Group</a>, Monterrey (remote) · 2024–present</span></div>
+          <p>An independent robotics and machine learning lab, founded with friends from my undergraduate degree.</p>
         </li>
         <li>
-          <div class="jhead"><span class="r">Summer Intern, Supply Chain Science</span><span class="w"><span class="hl">Complexity Science Hub</span>, Vienna · Summer 2026</span></div>
+          <div class="jhead"><span class="r">Summer Intern, Supply Chain Science</span><span class="w"><a class="hl" href="https://www.linkedin.com/company/complexity-science-hub/" target="_blank" rel="noopener">Complexity Science Hub</a>, Vienna · Summer 2026</span></div>
           <p>Built a Python pipeline that passes international trade data through a generative graph model, showing the advantages of edge-dependent models for forecasting graph time series.</p>
         </li>
         <li>
-          <div class="jhead"><span class="r">Analyst Intern, Corporate Governance</span><span class="w">Anderssen Gauguin, Monterrey · 2022–2023</span></div>
+          <div class="jhead"><span class="r">Analyst Intern, Corporate Governance</span><span class="w"><a class="hl" href="https://www.linkedin.com/company/anderssengauguin/" target="_blank" rel="noopener">Anderssen Gauguin</a>, Monterrey · 2022–2023</span></div>
           <p>Prepared investment teasers, information memoranda and presentations for M&amp;A mandates, and supported partners in meetings with company executives.</p>
         </li>
       </ul>
@@ -281,7 +287,7 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
   function isDark(){ var t=root.getAttribute('data-theme'); if(t) return t==='dark'; try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false} }
   function apply(dark){ root.setAttribute('data-theme',dark?'dark':'light'); tbtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'); }
   var saved=null; try{saved=localStorage.getItem('theme')}catch(e){}
-  apply(saved?saved==='dark':isDark());
+  apply(saved?saved==='dark':true);
   tbtn.addEventListener('click',function(){ var d=!isDark(); apply(d); try{localStorage.setItem('theme',d?'dark':'light')}catch(e){} });
 
   /* Sand: grains that open already raked into marbled ridges. The cursor pushes grains aside;
