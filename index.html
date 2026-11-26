@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Javier de Golferichs. Economist and engineer in Madrid, Spain. Computer vision, machine learning, network science, econometrics, systemic risk, European affairs and trade policy.">
+<meta name="description" content="Javier de Golferichs. Economist and engineer in Madrid, Spain. European trade policy, systemic risk, network science, machine learning, geopolitical analysis and European affairs.">
 <title>Javier de Golferichs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
 <style>
@@ -11,7 +11,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0}
 /* Layout: two views on one page. Home = split-flap board, name and place centred, About + Contact at the bottom.
-   About = Research and Experience in a narrow reading column (Garamond headings, Inter text). Pure black and white. */
+   About = Research, Experience and Skills in a narrow reading column (Garamond headings, Inter text). Pure black and white. */
 :root{
   --bg:#FFFFFF; --fg:#000000; --body:#1F1F1F; --warm:#E8781E;
   --serif:"EB Garamond", Garamond, "Times New Roman", Times, serif;
@@ -61,11 +61,20 @@ body.on-about #sand{opacity:0}
 .about p{color:var(--body);line-height:1.65;margin:0 0 14px;text-wrap:pretty}
 .about .ptitle{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;color:var(--fg);margin-bottom:8px}
 .about a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.jobs li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:14px;border-bottom:1px solid var(--fg)}
-.jobs .r{font-family:var(--serif);font-size:24px;color:var(--fg)}
+.about .meta{font-size:15px;margin-bottom:8px}
+.papers{display:flex;flex-direction:column;gap:30px}
+.papers article > :last-child,.jobs li > :last-child{margin-bottom:0}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.jobs li{padding-bottom:18px;border-bottom:1px solid var(--fg)}
+.jhead{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.jhead + p{margin-top:0}
+.jobs .r{font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--fg)}
 .about .hl{color:var(--warm)}
-.jobs .w{color:var(--body)}
+.jobs .w{color:var(--body);font-size:15px}
+.skills{display:grid;grid-template-columns:150px 1fr;gap:14px 20px;margin:0}
+.skills dt{font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--fg)}
+.skills dd{margin:0;min-width:0;color:var(--body);line-height:1.6}
+@media (max-width:560px){ .skills{grid-template-columns:1fr;gap:2px} .skills dd{margin-bottom:12px} }
 
 /* Bottom nav */
 nav{display:flex;justify-content:center;gap:clamp(40px,6vw,64px);font-family:var(--serif);font-size:clamp(22px,3vh,26px);padding-top:16px}
@@ -110,7 +119,7 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
 
 <div class="page">
   <main class="view home" id="home">
-    <div class="board" id="board" role="img" aria-label="Computer vision, European trade policy, network science, teamwork, econometrics, systemic risk, AI systems engineering, financial analysis, European affairs, graph neural networks, machine learning"></div>
+    <div class="board" id="board" role="img" aria-label="European trade policy, network science, machine learning, geopolitical analysis, systemic risk, economic interpretation, teamwork, European affairs, graph learning"></div>
     <div class="who">
       <p class="name">Javier de Golferichs</p>
       <p class="tagline">Economist and engineer</p>
@@ -121,16 +130,56 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
   <main class="view about" id="about" hidden>
     <section>
       <h2>Research</h2>
-      <p class="ptitle"><a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2748" target="_blank" rel="noopener">European Critical Raw Materials</a> Dependencies and <span class="hl">Graph Learning</span></p>
-      <p>Working paper, 2026, with <a href="https://www.uam.es/economicas/facultad/departamentos/analisis-economico-economia-cuantitativa/bas-vicente-javier" target="_blank" rel="noopener">Javier Bas</a> and <a href="https://www.uam.es/economicas/facultad/departamentos/economia-aplicada-estadistica/perez-balsalobre-santiago-jose" target="_blank" rel="noopener">Santiago Pérez-Balsalobre</a>.</p>
-      <p>A framework that processes input-output trade data with graph neural networks to assess the risk in the EU's dependencies on critical raw materials, with a view to European <span class="hl">trade policy</span>.</p>
+      <div class="papers">
+        <article>
+          <p class="ptitle">MicroClinic: An Ultra-Low-Parameter <span class="hl">Neural Network</span> for Medical Image Analysis</p>
+          <p class="meta">With F. de J. Félix Arredondo et al. Proceedings of IEEE CBMS 2026, pp. 37–42. <a href="https://doi.org/10.1109/cbms69103.2026.00017" target="_blank" rel="noopener">DOI</a></p>
+          <p>A convolutional attention network with 0.4k–1.1k parameters, tested on 12 clinical datasets. It matches models up to 29,000 times larger while staying small enough to analyse what it learns.</p>
+        </article>
+        <article>
+          <p class="ptitle">Derisking Europe’s <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2748" target="_blank" rel="noopener">Critical Raw Materials</a> with <span class="hl">Graph Deep Learning</span></p>
+          <p class="meta">Working paper, with Javier Bas and Santiago Pérez-Balsalobre (Universidad Autónoma de Madrid).</p>
+          <p>Thirty years of trade data for 16 EU critical raw materials, run through gravity models and a spatio-temporal graph neural network to stress-test supplier cut-offs. In a China exit, 22% of the lost supply has no credible replacement.</p>
+        </article>
+        <article>
+          <p class="ptitle">Cross-Border Common Equity Ownership and <span class="hl">Systemic Risk</span> in European Banks</p>
+          <p class="meta">MSc thesis, UPF Barcelona School of Management, supervised by Albert Banal-Estañol.</p>
+          <p>Twenty years of ownership and balance-sheet data for the 32 largest listed European banks, turned into common-ownership networks. Extra-European investors do not robustly import systemic risk into EU banks.</p>
+        </article>
+      </div>
     </section>
+
     <section>
       <h2>Experience</h2>
       <ul class="jobs">
-        <li><span class="r">Cofounder</span><span class="w"><a href="https://healthengroup.com" target="_blank" rel="noopener">Healthen Group</a></span></li>
-        <li><span class="r">Summer Intern</span><span class="w"><span class="hl">Complex Networks</span> Lab, Vienna · 2026</span></li>
+        <li>
+          <div class="jhead"><span class="r">Cofounder</span><span class="w"><a href="https://healthengroup.com" target="_blank" rel="noopener">Healthen Group</a>, Remote · 2024–present</span></div>
+        </li>
+        <li>
+          <div class="jhead"><span class="r">Summer Intern, Supply Chain Science</span><span class="w"><span class="hl">Complexity Science Hub</span>, Vienna · Summer 2026</span></div>
+          <p>Built a Python pipeline that passes international trade data through a generative graph model, showing the advantages of edge-dependent models for forecasting graph time series.</p>
+        </li>
+        <li>
+          <div class="jhead"><span class="r">Analyst Intern, Corporate Governance</span><span class="w">Anderssen Gauguin, Monterrey · 2022–2023</span></div>
+          <p>Prepared investment teasers, information memoranda and presentations for M&amp;A mandates, and supported partners in meetings with company executives.</p>
+        </li>
       </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Methods</dt>
+        <dd>Machine learning (graph neural networks, computer vision); econometrics (panel fixed effects, difference-in-differences, propensity score matching, wild cluster bootstrap, panel VAR); gravity models; network analysis.</dd>
+        <dt>Programming</dt>
+        <dd>Python (pandas, statsmodels, PyTorch, PyTorch Geometric), R, Stata, MATLAB, Git, LaTeX. AI coding agents (Claude Code) daily.</dd>
+        <dt>Policy</dt>
+        <dd>EU <span class="hl">trade and industrial policy</span> (Critical Raw Materials Act), strategic autonomy, banking and financial regulation, energy markets.</dd>
+        <dt>Communication</dt>
+        <dd>Policy briefs, stakeholder presentations, data visualisation; PowerPoint, Excel.</dd>
+        <dt>Languages</dt>
+        <dd>Spanish (C2), English (C2).</dd>
+      </dl>
     </section>
   </main>
 
@@ -145,13 +194,14 @@ nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
 <script>
 (function(){
   /* Split-flap board */
-  /* Ordered so every change keeps at least one letter in the same box */
-  var LINES=[["COMPUTER","VISION"],["EUROPEAN TRADE","POLICY"],["NETWORK","SCIENCE"],["TEAMWORK",""],["ECONOMETRICS",""],["SYSTEMIC","RISK"],
-             ["AI SYSTEMS","ENGINEERING"],["FINANCIAL","ANALYSIS"],["EUROPEAN","AFFAIRS"],["GRAPH NEURAL","NETWORKS"],["MACHINE","LEARNING"]];
+  /* Ordered so every change keeps at least one letter in the same box.
+     An optional third value sets the top row's left offset (TEAMWORK sits one box left of centre to share its E). */
+  var LINES=[["EUROPEAN TRADE","POLICY"],["NETWORK","SCIENCE"],["MACHINE","LEARNING"],["GEOPOLITICAL","ANALYSIS"],["SYSTEMIC","RISK"],
+             ["ECONOMIC","INTERPRETATION"],["TEAMWORK","",2],["EUROPEAN","AFFAIRS"],["GRAPH","LEARNING"]];
   var W=14;
   var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  function pad(w){ var l=Math.floor((W-w.length)/2); return (" ".repeat(l)+w+" ".repeat(W)).slice(0,W); }
-  function text(k){ return pad(LINES[k][0])+pad(LINES[k][1]); }
+  function pad(w,off){ var l=(off==null)?Math.floor((W-w.length)/2):off; return (" ".repeat(l)+w+" ".repeat(W)).slice(0,W); }
+  function text(k){ return pad(LINES[k][0],LINES[k][2])+pad(LINES[k][1]); }
   var board=document.getElementById('board'), tiles=[], first=text(0);
   for(var r=0;r<2;r++){
     var row=document.createElement('div'); row.className='row'; board.appendChild(row);
