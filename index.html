@@ -3,407 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Javier de Golferichs. Economist and engineer in Madrid, Spain. European trade policy, systemic risk, network science, machine learning, geopolitical analysis and European affairs.">
+<meta name="description" content="Javier de Golferichs. Madrid, Spain. Research on critical raw materials and systemic risk in European banks.">
 <title>Javier de Golferichs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0}
-/* Layout: two views on one page. Home = split-flap board, name and place centred, About + Contact at the bottom.
-   About = Research, Experience and Skills in a narrow reading column (Garamond headings, Inter text). Pure black and white. */
+/* Layout: the whole site is one 16:9 frame centred on a black screen. Every size is a share of the
+   frame's height (--u = 1%), so the composition is identical at any window size and always fits.
+   Name at the top, a centre stage, three links at the foot. Research and Experience replace the
+   rotating skills inside a centred narrow column with left-aligned text. White type only. */
 :root{
-  --bg:#FFFFFF; --fg:#000000; --body:#1F1F1F; --warm:#E8781E;
+  --bg:#000000; --fg:#FFFFFF; --soft:rgba(255,255,255,.72); --rule:rgba(255,255,255,.28);
   --serif:"EB Garamond", Garamond, "Times New Roman", Times, serif;
   --sans:"Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#000000; --fg:#FFFFFF; --body:#E6E6E6; --warm:#F5A23A; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#000000; --fg:#FFFFFF; --body:#E6E6E6; --warm:#F5A23A; color-scheme:dark;
+  color-scheme:dark;
 }
 html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
-  transition:background-color .5s ease,color .5s ease}
-/* Sand layer: a fixed canvas of grains behind everything */
-#sand{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:pixelated;transition:opacity .6s ease}
-body.on-about #sand{opacity:0}
-.page{position:relative;z-index:1;min-height:100%;display:grid;grid-template-rows:1fr auto;padding-block:clamp(56px,8vh,88px) clamp(20px,4vh,40px)}
-.view{min-width:0;transition:opacity .6s ease}
-.view[hidden]{display:none}
-.view.fading{opacity:0}
-
-/* Home */
-.home{-webkit-user-select:none;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(22px,4vh,36px)}
-.board{position:relative;width:min(100%,620px,calc((100vh - 300px) * 2.2));container-type:inline-size;display:flex;flex-direction:column;gap:6px}
-.row{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
-.tile{position:relative;aspect-ratio:.7;background:var(--bg);border-radius:3px;font-weight:500;color:var(--fg);font-size:calc((100cqi - 52px) / 14 * .74)}
-.g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;
-  transition:opacity 1.2s ease-in-out var(--d,0ms), filter 1.2s ease-in-out var(--d,0ms), color 1.6s ease-in-out}
-.g.w{color:var(--warm)}
-.g.off{opacity:0;filter:blur(4px)}
-.tile::before{content:"";position:absolute;inset:0;border:1px solid var(--fg);border-radius:3px;z-index:5;pointer-events:none}
-/* Whole-pixel sizing set by script so every outline and seam lands on the pixel grid */
-.board.snap .row{grid-template-columns:repeat(14,var(--tw));justify-content:start}
-.board.snap .tile{aspect-ratio:auto;height:var(--th);font-size:calc(var(--tw) * .74)}
-.who p{margin:0}
-.name{font-family:var(--serif);font-size:clamp(28px,4.4vh,40px);letter-spacing:-.01em;line-height:1.1}
-.tagline{font-size:16px;margin-top:10px!important}
-.place{font-size:14px;margin-top:4px!important}
-
-/* About */
-.about{width:min(100%,640px);margin:0 auto;padding-bottom:40px}
-.about h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,48px);letter-spacing:-.015em;line-height:1.1;margin:0 0 20px}
-.about h2 + *{margin-top:0}
-.about section + section{margin-top:clamp(36px,6vh,56px)}
-.about p{color:var(--body);line-height:1.65;margin:0 0 14px;text-wrap:pretty}
-.about .ptitle{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.3;color:var(--fg);margin-bottom:8px}
-.about a{color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.about .meta{font-size:15px;margin-bottom:8px}
-.papers{display:flex;flex-direction:column;gap:30px}
-.papers article > :last-child,.jobs li > :last-child{margin-bottom:0}
-.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
-.jobs li{padding-bottom:18px;border-bottom:1px solid var(--fg)}
-.jhead{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
-.jhead + p{margin-top:0}
-.jobs .r{font-family:var(--serif);font-size:24px;line-height:1.25;color:var(--fg)}
-.about .hl{color:var(--warm)}
-.jobs .w{color:var(--body);font-size:15px}
-.skills{display:grid;grid-template-columns:150px 1fr;gap:14px 20px;margin:0}
-.skills dt{font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--fg)}
-.skills dd{margin:0;min-width:0;color:var(--body);line-height:1.6}
-@media (max-width:560px){ .skills{grid-template-columns:1fr;gap:2px} .skills dd{margin-bottom:12px} }
-
-/* Bottom nav */
-nav{display:flex;justify-content:center;gap:clamp(40px,6vw,64px);font-family:var(--serif);font-size:clamp(22px,3vh,26px);padding-top:16px}
-nav a{color:var(--fg);text-decoration:none;padding-bottom:1px;border-bottom:1px solid transparent;transition:border-color .25s}
-nav a:hover,nav a[aria-current="page"]{border-bottom-color:var(--fg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;
+  display:grid;place-items:center;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em;text-decoration-thickness:1px;transition:text-decoration-color .25s}
+a:hover{text-decoration-color:var(--fg)}
 :focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 
-/* Contact note, bottom right */
-.note{position:fixed;right:max(20px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:30;
-  max-width:min(300px,calc(100vw - 40px));margin:0;padding:14px 16px;font-size:14px;line-height:1.45;
-  background:var(--bg);color:var(--fg);border:1px solid var(--fg);
-  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .4s ease,transform .4s ease}
-.note.show{opacity:1;transform:none}
+/* The 16:9 frame */
+.screen{container-type:size;aspect-ratio:16/9;width:min(100%, calc((100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 16 / 9));
+  max-height:100%}
+.frame{--u:1cqh;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;
+  padding:calc(var(--u)*6.5) calc(var(--u)*4) calc(var(--u)*5.5)}
+.frame h1{font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*5.4);letter-spacing:-.005em;line-height:1.1;margin:0}
+.frame h1 a{text-decoration:none}
+.place{margin:calc(var(--u)*1.2) 0 0;font-size:max(12px, calc(var(--u)*1.9));color:var(--soft);letter-spacing:.02em}
 
-/* Light / dark toggle */
-.theme{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);right:max(20px,calc(env(safe-area-inset-right,0px) + 16px));z-index:20;
-  width:40px;height:40px;display:grid;place-items:center;background:none;border:0;padding:0;color:var(--fg);cursor:pointer;transition:opacity .2s}
-.theme:hover{opacity:.6}
-.theme svg{width:20px;height:20px;display:block}
-.theme .sun{display:none}
-:root[data-theme="dark"] .theme .sun{display:block}
-:root[data-theme="dark"] .theme .moon{display:none}
+/* Centre stage: skills, Research and Experience all occupy the same cell */
+.stage{display:grid;min-height:0;min-width:0;padding-block:calc(var(--u)*2.5)}
+.layer{grid-area:1/1;min-height:0;min-width:0;display:grid;place-items:center;transition:opacity .7s ease, visibility 0s linear .7s}
+.layer.hide{opacity:0;visibility:hidden}
+.layer:not(.hide){transition:opacity .7s ease .25s, visibility 0s}
 
-@media (max-width:560px){
-  .board{gap:3px}
-  .row{gap:2px}
-  .tile{font-size:calc((100cqi - 26px) / 14 * .74)}
-  .tile::before{border-radius:2px}
+.words{display:grid;place-items:center}
+.word{grid-area:1/1;margin:0;font-family:var(--serif);font-weight:400;font-size:calc(var(--u)*8.8);line-height:1.1;
+  text-wrap:balance;max-width:14em;opacity:0;transform:translateY(.55em);filter:blur(3px);
+  transition:opacity 1.3s ease, transform 1.3s cubic-bezier(.2,.7,.2,1), filter 1.3s ease}
+.word.on{opacity:1;transform:none;filter:none}
+.word.gone{opacity:0;transform:translateY(-.55em);filter:blur(3px)}
+
+/* The minipage: centred block, left-aligned text */
+.panel{overflow-y:auto;max-height:100%;width:100%;padding:calc(var(--u)*2) 4px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 calc(var(--u)*2),#000 calc(100% - var(--u)*2),transparent);
+          mask-image:linear-gradient(transparent,#000 calc(var(--u)*2),#000 calc(100% - var(--u)*2),transparent)}
+.panel::-webkit-scrollbar{display:none}
+.panel-inner{width:min(100%, calc(var(--u)*82));margin:auto;display:flex;flex-direction:column;gap:calc(var(--u)*3.6);text-align:left}
+.label{font-size:max(11px, calc(var(--u)*1.5));letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 calc(var(--u)*-1.2)}
+.item{display:flex;flex-direction:column;align-items:flex-start}
+.item + .item{padding-top:calc(var(--u)*3.6);border-top:1px solid var(--rule)}
+.title{font-family:var(--serif);font-size:max(17px, calc(var(--u)*3));line-height:1.25;margin:0;text-wrap:balance}
+.title.paper{font-style:italic}
+.meta{font-size:max(12px, calc(var(--u)*1.75));color:var(--soft);margin:calc(var(--u)*.8) 0 0}
+.text{margin:calc(var(--u)*1.3) 0 0;font-size:max(13px, calc(var(--u)*2));line-height:1.55;color:var(--soft);text-wrap:pretty}
+
+/* Foot links */
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px calc(var(--u)*5.5);font-family:var(--serif);font-size:max(16px, calc(var(--u)*2.9))}
+.links a,.links button{font:inherit;color:var(--fg);background:none;border:0;padding:0 0 1px;cursor:pointer;
+  text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s}
+.links a:hover,.links button:hover,.links button[aria-pressed="true"]{border-bottom-color:var(--fg)}
+
+/* Portrait phones: a 16:9 frame would be a thin strip, so the frame fills the screen instead */
+@media (max-aspect-ratio: 4/5){
+  .screen{width:100%;height:100%;aspect-ratio:auto}
+  .frame{--u:7.4px;padding-inline:0}
+  .frame h1{font-size:min(calc(var(--u)*5.4), 8.6vw)}
+  .word{font-size:min(calc(var(--u)*8.8), 12vw)}
+  .panel-inner{width:100%}
 }
 @media (prefers-reduced-motion: reduce){
-  .view,.note{transition:none}
+  .word,.word.gone{transform:none;filter:none;transition:opacity .6s ease}
+  .layer,.layer:not(.hide){transition:none}
 }
 </style>
 </head>
 <body>
-<script>
-/* Dark by default; a visitor's own choice from the sun/moon button is remembered */
-(function(){ var t=null; try{ t=localStorage.getItem('theme'); }catch(e){}
-  document.documentElement.setAttribute('data-theme', t==='light' ? 'light' : 'dark'); })();
-</script>
-<canvas id="sand" aria-hidden="true"></canvas>
+<div class="screen"><div class="frame">
+  <header>
+    <h1><a href="#" id="home-link">Javier de Golferichs</a></h1>
+    <p class="place">Madrid, Spain</p>
+  </header>
 
-<button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
-  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
-</button>
-
-<div class="page">
-  <main class="view home" id="home">
-    <div class="board" id="board" role="img" aria-label="European trade policy, network science, machine learning, geopolitical analysis, systemic risk, economic interpretation, teamwork, European affairs, graph learning"></div>
-    <div class="who">
-      <p class="name">Javier de Golferichs</p>
-      <p class="tagline">Economist and engineer</p>
-      <p class="place">Madrid, Spain</p>
+  <main class="stage">
+    <div class="layer words" id="v-skills" role="img" aria-label="Skills: machine learning, graph neural networks, computer vision, econometrics, difference-in-differences, gravity models, network analysis, Python and PyTorch, EU trade policy, strategic autonomy, financial regulation, energy markets, policy briefs">
+      <p class="word on" aria-hidden="true">Machine learning</p>
+      <p class="word" aria-hidden="true">Graph neural networks</p>
+      <p class="word" aria-hidden="true">Computer vision</p>
+      <p class="word" aria-hidden="true">Econometrics</p>
+      <p class="word" aria-hidden="true">Difference-in-differences</p>
+      <p class="word" aria-hidden="true">Gravity models</p>
+      <p class="word" aria-hidden="true">Network analysis</p>
+      <p class="word" aria-hidden="true">Python and PyTorch</p>
+      <p class="word" aria-hidden="true">EU trade policy</p>
+      <p class="word" aria-hidden="true">Strategic autonomy</p>
+      <p class="word" aria-hidden="true">Financial regulation</p>
+      <p class="word" aria-hidden="true">Energy markets</p>
+      <p class="word" aria-hidden="true">Policy briefs</p>
     </div>
-  </main>
 
-  <main class="view about" id="about" hidden>
-    <section>
-      <h2>Research</h2>
-      <div class="papers">
-        <article>
-          <p class="ptitle">MicroClinic: An Ultra-Low-Parameter <span class="hl">Neural Network</span> for Medical Image Analysis</p>
-          <p class="meta">With F. de J. Félix Arredondo et al. Proceedings of IEEE CBMS 2026, pp. 37–42. <a href="https://doi.org/10.1109/cbms69103.2026.00017" target="_blank" rel="noopener">DOI</a></p>
-          <p>A convolutional attention network with 0.4k–1.1k parameters, tested on 12 clinical datasets. It matches models up to 29,000 times larger while staying small enough to analyse what it learns.</p>
-        </article>
-        <article>
-          <p class="ptitle">Derisking Europe’s <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2748" target="_blank" rel="noopener">Critical Raw Materials</a> with <span class="hl">Graph Deep Learning</span></p>
-          <p class="meta">Working paper, with Javier Bas and Santiago Pérez-Balsalobre (Universidad Autónoma de Madrid).</p>
-          <p>Thirty years of trade data for 16 EU critical raw materials, run through gravity models and a spatio-temporal graph neural network to stress-test supplier cut-offs. In a China exit, 22% of the lost supply has no credible replacement.</p>
-        </article>
-        <article>
-          <p class="ptitle">Cross-Border Common Equity Ownership and <span class="hl">Systemic Risk</span> in European Banks</p>
-          <p class="meta">MSc thesis, UPF Barcelona School of Management, supervised by Albert Banal-Estañol.</p>
-          <p>Twenty years of ownership and balance-sheet data for the 32 largest listed European banks, turned into common-ownership networks. Extra-European investors do not robustly import systemic risk into EU banks.</p>
-        </article>
+    <section class="layer panel hide" id="v-research" aria-label="Research">
+      <div class="panel-inner">
+        <p class="label">Research</p>
+        <div class="item">
+          <p class="title paper">Derisking Europe’s Critical Raw Materials with Graph Deep Learning</p>
+          <p class="meta">Working paper, with Javier Bas and Santiago Pérez-Balsalobre (Universidad Autónoma de Madrid)</p>
+          <p class="text">Thirty years of trade data for 16 EU critical raw materials, run through gravity models and a spatio-temporal graph neural network to stress-test supplier cut-offs. In a China exit, 22% of the lost supply has no credible replacement. Related policy: the <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_24_2748" target="_blank" rel="noopener">Critical Raw Materials Act</a>.</p>
+        </div>
+        <div class="item">
+          <p class="title paper">Cross-Border Common Equity Ownership and Systemic Risk in European Banks</p>
+          <p class="meta">MSc thesis, UPF Barcelona School of Management, supervised by Albert Banal-Estañol</p>
+          <p class="text">Twenty years of ownership and balance-sheet data for the 32 largest listed European banks, turned into common-ownership networks. Extra-European investors do not robustly import systemic risk into EU banks.</p>
+        </div>
       </div>
     </section>
 
-    <section>
-      <h2>Experience</h2>
-      <ul class="jobs">
-        <li>
-          <div class="jhead"><span class="r">Cofounder</span><span class="w"><a class="hl" href="https://healthengroup.com" target="_blank" rel="noopener">Healthen Group</a>, Monterrey (remote) · 2024–present</span></div>
-          <p>An independent robotics and machine learning lab, founded with friends from my undergraduate degree.</p>
-        </li>
-        <li>
-          <div class="jhead"><span class="r">Summer Intern, Supply Chain Science</span><span class="w"><a class="hl" href="https://www.linkedin.com/company/complexity-science-hub/" target="_blank" rel="noopener">Complexity Science Hub</a>, Vienna · Summer 2026</span></div>
-          <p>Built a Python pipeline that passes international trade data through a generative graph model, showing the advantages of edge-dependent models for forecasting graph time series.</p>
-        </li>
-        <li>
-          <div class="jhead"><span class="r">Analyst Intern, Corporate Governance</span><span class="w"><a class="hl" href="https://www.linkedin.com/company/anderssengauguin/" target="_blank" rel="noopener">Anderssen Gauguin</a>, Monterrey · 2022–2023</span></div>
-          <p>Prepared investment teasers, information memoranda and presentations for M&amp;A mandates, and supported partners in meetings with company executives.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Methods</dt>
-        <dd>Machine learning (graph neural networks, computer vision); econometrics (panel fixed effects, difference-in-differences, propensity score matching, wild cluster bootstrap, panel VAR); gravity models; network analysis.</dd>
-        <dt>Programming</dt>
-        <dd>Python (pandas, statsmodels, PyTorch, PyTorch Geometric), R, Stata, MATLAB, Git, LaTeX. AI coding agents (Claude Code) daily.</dd>
-        <dt>Policy</dt>
-        <dd>EU <span class="hl">trade and industrial policy</span> (Critical Raw Materials Act), strategic autonomy, banking and financial regulation, energy markets.</dd>
-        <dt>Communication</dt>
-        <dd>Policy briefs, stakeholder presentations, data visualisation; PowerPoint, Excel.</dd>
-        <dt>Languages</dt>
-        <dd>Spanish (C2), English (C2).</dd>
-      </dl>
+    <section class="layer panel hide" id="v-experience" aria-label="Experience">
+      <div class="panel-inner">
+        <p class="label">Experience</p>
+        <div class="item">
+          <p class="title">Summer Intern, Supply Chain Science</p>
+          <p class="meta"><a href="https://www.linkedin.com/company/complexity-science-hub/" target="_blank" rel="noopener">Complexity Science Hub</a>, Vienna · Summer 2026</p>
+          <p class="text">Built a Python pipeline that passes international trade data through a generative graph model, showing the advantages of edge-dependent models for forecasting graph time series.</p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <nav>
-    <a href="#about" id="nav-about">About</a>
-    <a href="https://www.linkedin.com/in/javier-de-golferichs/" id="li" target="_blank" rel="noopener" aria-describedby="note">Contact</a>
+  <nav class="links" aria-label="Sections">
+    <button type="button" data-view="research" aria-pressed="false" aria-controls="v-research">Research</button>
+    <button type="button" data-view="experience" aria-pressed="false" aria-controls="v-experience">Experience</button>
+    <a href="https://www.linkedin.com/in/javier-de-golferichs/" target="_blank" rel="noopener">LinkedIn</a>
   </nav>
-</div>
-
-<p class="note" id="note" role="tooltip">Send a LinkedIn request and I'll get back to you as soon as possible.</p>
+</div></div>
 
 <script>
 (function(){
-  /* Split-flap board */
-  /* Ordered so every change keeps at least one letter in the same box.
-     An optional third value sets the top row's left offset (TEAMWORK sits one box left of centre to share its E). */
-  var LINES=[["EUROPEAN TRADE","POLICY"],["NETWORK","SCIENCE"],["MACHINE","LEARNING"],["GEOPOLITICAL","ANALYSIS"],["SYSTEMIC","RISK"],
-             ["ECONOMIC","INTERPRETATION"],["TEAMWORK","",2],["EUROPEAN","AFFAIRS"],["GRAPH","LEARNING"]];
-  var W=14;
-  var reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  function pad(w,off){ var l=(off==null)?Math.floor((W-w.length)/2):off; return (" ".repeat(l)+w+" ".repeat(W)).slice(0,W); }
-  function text(k){ return pad(LINES[k][0],LINES[k][2])+pad(LINES[k][1]); }
-  var board=document.getElementById('board'), tiles=[], first=text(0);
-  for(var r=0;r<2;r++){
-    var row=document.createElement('div'); row.className='row'; board.appendChild(row);
-    for(var c=0;c<W;c++){
-      var t=document.createElement('div'); t.className='tile';
-      var g=document.createElement('span'); g.className='g';
-      g.style.setProperty('--d',(c*45+r*120)+'ms');
-      t.appendChild(g); row.appendChild(t); tiles.push(g);
-    }
+  /* One skill at a time: it rises into the centre, holds, then rises out as the next one arrives */
+  var words=[].slice.call(document.querySelectorAll('.word')), i=0, timer=null, paused=false;
+  var HOLD=2600, OUT=1300;
+  function next(){
+    if(paused) return;
+    var cur=words[i]; cur.classList.remove('on'); cur.classList.add('gone');
+    i=(i+1)%words.length;
+    var nxt=words[i]; nxt.classList.remove('gone');
+    setTimeout(function(){ nxt.classList.add('on'); }, 450);
+    setTimeout(function(){ cur.classList.remove('gone'); }, OUT+60);
+    timer=setTimeout(next, HOLD+OUT);
   }
-  /* The warm accent marks the letters that stay in place through the next change */
-  function paint(str){ tiles.forEach(function(g,i){ g.textContent=str[i]; }); }
-  function warm(k){
-    var a=text(k), b=text((k+1)%LINES.length);
-    tiles.forEach(function(g,i){ g.classList.toggle('w', a[i]!==' ' && a[i]===b[i]); });
-  }
-  paint(first); warm(0);
-  function snap(){
-    board.style.left='0px'; board.style.top='0px';
-    if(board.offsetParent===null) return;
-    var gap=parseInt(getComputedStyle(board.firstChild).columnGap,10)||4;
-    var bw=board.getBoundingClientRect().width;
-    var tw=Math.max(8,Math.floor((bw-13*gap)/14)), th=Math.round(tw/0.7); if(th%2) th--;
-    board.style.setProperty('--tw',tw+'px'); board.style.setProperty('--th',th+'px'); board.style.setProperty('--mid',(th/2)+'px');
-    board.classList.add('snap');
-    var r=board.getBoundingClientRect();
-    board.style.left=(Math.round(r.left)-r.left)+'px'; board.style.top=(Math.round(r.top)-r.top)+'px';
-  }
-  snap(); window.addEventListener('resize',snap);
-  try{ document.fonts.ready.then(snap); }catch(e){}
-  window.__snapBoard=snap;
-  /* Letters fade out in their boxes, then the next phrase fades in */
-  var FADE=reduce?400:1200, SPREAD=reduce?0:(13*45+120), HOLD=3600, k=0;
-  if(reduce) tiles.forEach(function(g){ g.style.setProperty('--d','0ms'); });
-  function cycle(){
-    k=(k+1)%LINES.length; var target=text(k);
-    var changing=tiles.filter(function(g,i){ return g.textContent!==target[i]; });
-    changing.forEach(function(g){ g.classList.add('off'); });
-    setTimeout(function(){
-      paint(target);
-      requestAnimationFrame(function(){ changing.forEach(function(g){ g.classList.remove('off'); }); });
-      setTimeout(function(){ warm(k); }, FADE+SPREAD);
-      setTimeout(cycle,FADE+SPREAD+1600+HOLD);
-    },FADE+SPREAD+150);
-  }
-  setTimeout(cycle,HOLD);
+  timer=setTimeout(next, HOLD);
 
-  /* Views: home and #about */
-  var home=document.getElementById('home'), about=document.getElementById('about'), nav=document.getElementById('nav-about');
-  function show(onAbout){
-    document.body.classList.toggle('on-about',onAbout);
-    var inEl=onAbout?about:home, outEl=onAbout?home:about;
-    nav.textContent=onAbout?'Home':'About';
-    nav.setAttribute('href',onAbout?'#home':'#about');
-    if(!inEl.hidden) return;
-    outEl.hidden=true; inEl.hidden=false; inEl.classList.add('fading');
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ inEl.classList.remove('fading'); }); });
-    window.scrollTo(0,0);
-    if(!onAbout && window.__snapBoard) window.__snapBoard();
+  /* Research and Experience take the centre; pressing the same word again, the name, or Esc brings the skills back */
+  var layers={skills:document.getElementById('v-skills'),research:document.getElementById('v-research'),experience:document.getElementById('v-experience')};
+  var buttons=[].slice.call(document.querySelectorAll('.links button')), view='skills';
+  function show(v){
+    if(v===view) v='skills';
+    view=v;
+    Object.keys(layers).forEach(function(k){ layers[k].classList.toggle('hide', k!==v); });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.view===v ? 'true' : 'false'); });
+    if(v!=='skills'){ layers[v].scrollTop=0; paused=true; clearTimeout(timer); }
+    else if(paused){ paused=false; clearTimeout(timer); timer=setTimeout(next, HOLD); }
   }
-  nav.addEventListener('click',function(e){
-    e.preventDefault();
-    var go=about.hidden; show(go);
-    try{ history.replaceState(null,'',go?'#about':location.pathname+location.search); }catch(err){}
-  });
-  window.addEventListener('hashchange',function(){ show(location.hash==='#about'); });
-  show(location.hash==='#about');
-
-  /* Contact note */
-  var li=document.getElementById('li'), note=document.getElementById('note');
-  function on(){ note.classList.add('show'); } function off(){ note.classList.remove('show'); }
-  li.addEventListener('mouseenter',on); li.addEventListener('mouseleave',off);
-  li.addEventListener('focus',on); li.addEventListener('blur',off);
-
-  /* Light / dark */
-  var root=document.documentElement, tbtn=document.getElementById('theme');
-  function isDark(){ var t=root.getAttribute('data-theme'); if(t) return t==='dark'; try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false} }
-  function apply(dark){ root.setAttribute('data-theme',dark?'dark':'light'); tbtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode'); }
-  var saved=null; try{saved=localStorage.getItem('theme')}catch(e){}
-  apply(saved?saved==='dark':true);
-  tbtn.addEventListener('click',function(){ var d=!isDark(); apply(d); try{localStorage.setItem('theme',d?'dark':'light')}catch(e){} });
-
-  /* Sand: grains that open already raked into marbled ridges. The cursor pushes grains aside;
-     pressing digs a wider, deeper trail. Trails stay where they are drawn until the page is reloaded:
-     grains never drift back, and resizing the window keeps the field instead of rebuilding it. */
-  var cv=document.getElementById('sand'), cx=cv.getContext('2d');
-  var SP=8, N=0, X, Y, VX, VY, w=0, h=0, img, buf, col=0, running=false;
-  var P={x:-1e4, y:-1e4, vx:0, vy:0, down:false, last:0, seen:false};
-  function sandColor(){
-    var f=getComputedStyle(root).getPropertyValue('--fg').trim().replace('#','');
-    if(f.length===3) f=f.replace(/./g,'$&$&');
-    var n=parseInt(f,16)||0, r=(n>>16)&255, g=(n>>8)&255, b=n&255, a=150;
-    col=((a<<24)|(b<<16)|(g<<8)|r)>>>0;
-  }
-  /* Smooth value noise, new pattern on every visit */
-  var PERM=new Uint8Array(512), GV=new Float32Array(256);
-  (function(){ for(var i=0;i<256;i++){ PERM[i]=i; GV[i]=Math.random()*2-1; }
-    for(var i=255;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=PERM[i]; PERM[i]=PERM[j]; PERM[j]=t; }
-    for(var i=0;i<256;i++) PERM[i+256]=PERM[i]; })();
-  function vnoise(x,y){
-    var xi=Math.floor(x), yi=Math.floor(y), xf=x-xi, yf=y-yi; xi&=255; yi&=255;
-    var u=xf*xf*(3-2*xf), v=yf*yf*(3-2*yf);
-    var a=GV[PERM[PERM[xi]+yi]], b=GV[PERM[PERM[xi+1]+yi]], c=GV[PERM[PERM[xi]+yi+1]], d=GV[PERM[PERM[xi+1]+yi+1]];
-    return (a+(b-a)*u)+((c+(d-c)*u)-(a+(b-a)*u))*v;
-  }
-  /* Domain-warped noise: the warp twists the ridges into swirls, like sand pushed around by hand */
-  function field(x,y){
-    var wx=vnoise(x/260+3.7,y/260+9.2), wy=vnoise(x/260+41.1,y/260+27.6);
-    var u=x/210+1.6*wx, v=y/210+1.6*wy;
-    return Math.sin(2.4*(vnoise(u,v)+0.5*vnoise(2.1*u+7.7,2.1*v+3.3)));
-  }
-  /* Grains are laid once over an area as large as the screen can ever be, so a resize or rotation never erases trails.
-     Each grain then slides toward the nearest zero line of the noise field, which gathers the sand into winding ridges
-     as if a hand had already been through it. A few grains stay where they fell. */
-  function seed(){
-    var fw=Math.ceil(Math.max(innerWidth, (screen&&screen.width)||0, (screen&&screen.height)||0));
-    var fh=Math.ceil(Math.max(innerHeight, (screen&&screen.width)||0, (screen&&screen.height)||0));
-    N=Math.round(fw*fh/(SP*SP));
-    X=new Float32Array(N); Y=new Float32Array(N); VX=new Float32Array(N); VY=new Float32Array(N);
-    var e=1.5;
-    for(var i=0;i<N;i++){
-      var x=Math.random()*fw, y=Math.random()*fh;
-      if(Math.random()>0.10){
-        var rate=0.25+Math.random()*0.75, its=2+Math.floor(Math.random()*7);
-        for(var it=0;it<its;it++){
-          var f=field(x,y), gx=(field(x+e,y)-f)/e, gy=(field(x,y+e)-f)/e, g2=gx*gx+gy*gy+1e-9;
-          var sx=-f*gx/g2*rate, sy=-f*gy/g2*rate, m=Math.abs(sx)+Math.abs(sy);
-          if(m>40){ sx*=40/m; sy*=40/m; }
-          x+=sx; y+=sy;
-          if(m<0.3) break;
-        }
-        x+=(Math.random()-0.5)*4; y+=(Math.random()-0.5)*4;
-      }
-      X[i]=x; Y[i]=y;
-    }
-  }
-  function fit(){
-    w=Math.max(1,Math.ceil(innerWidth)); h=Math.max(1,Math.ceil(innerHeight));
-    cv.width=w; cv.height=h;
-    img=cx.createImageData(w,h); buf=new Uint32Array(img.data.buffer);
-    draw();
-  }
-  function draw(){
-    buf.fill(0);
-    for(var i=0;i<N;i++){
-      var x=X[i]|0, y=Y[i]|0;
-      if(x>=0 && x<w && y>=0 && y<h) buf[y*w+x]=col;
-    }
-    cx.putImageData(img,0,0);
-  }
-  function step(){
-    var now=performance.now(), active=P.seen && (P.down || now-P.last<140);
-    var R=P.down?60:38, R2=R*R, F=P.down?2.4:0.9, DRAG=P.down?0.5:0.18, maxv=0;
-    for(var i=0;i<N;i++){
-      var vx=VX[i], vy=VY[i];
-      if(active){
-        var dx=X[i]-P.x, dy=Y[i]-P.y;
-        if(dx>-R && dx<R && dy>-R && dy<R){
-          var d2=dx*dx+dy*dy;
-          if(d2<R2){
-            var d=Math.sqrt(d2)+0.001, s=1-d/R;
-            vx+=dx/d*s*F + P.vx*DRAG*s;
-            vy+=dy/d*s*F + P.vy*DRAG*s;
-          }
-        }
-      }
-      if(vx===0 && vy===0) continue;
-      vx*=0.8; vy*=0.8;
-      if(vx>-0.01 && vx<0.01 && vy>-0.01 && vy<0.01){ vx=0; vy=0; }
-      X[i]+=vx; Y[i]+=vy; VX[i]=vx; VY[i]=vy;
-      var v=Math.abs(vx)+Math.abs(vy); if(v>maxv) maxv=v;
-    }
-    draw();
-    P.vx*=0.6; P.vy*=0.6;
-    if(active || maxv>0) requestAnimationFrame(step); else running=false;
-  }
-  function kick(){ if(!running){ running=true; requestAnimationFrame(step); } }
-  window.addEventListener('pointermove',function(e){
-    if(P.seen){ P.vx=Math.max(-40,Math.min(40,e.clientX-P.x)); P.vy=Math.max(-40,Math.min(40,e.clientY-P.y)); }
-    P.x=e.clientX; P.y=e.clientY; P.last=performance.now(); P.seen=true;
-    if(e.pointerType==='touch') P.down=true;
-    kick();
-  },{passive:true});
-  window.addEventListener('pointerdown',function(e){
-    if(e.button>0) return;
-    P.x=e.clientX; P.y=e.clientY; P.down=true; P.seen=true; P.last=performance.now(); kick();
-  },{passive:true});
-  ['pointerup','pointercancel'].forEach(function(t){ window.addEventListener(t,function(){ P.down=false; },{passive:true}); });
-  document.addEventListener('pointerleave',function(){ P.down=false; P.last=0; });
-  window.addEventListener('blur',function(){ P.down=false; });
-  function recolor(){ sandColor(); draw(); }
-  tbtn.addEventListener('click',recolor);
-  try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor); }catch(e){}
-  try{ new MutationObserver(recolor).observe(root,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
-  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(fit,150); });
-  sandColor(); seed(); fit();
+  buttons.forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.view); }); });
+  document.getElementById('home-link').addEventListener('click',function(e){ e.preventDefault(); if(view!=='skills') show(view); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && view!=='skills') show(view); });
 })();
 </script>
 </body>
